@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>할 일</title>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <main>
+      <h1>할 일</h1>
+
+      <form data-testid="add-form">
+        <label for="new-todo-input">할 일 내용</label>
+        <input type="text" id="new-todo-input" data-testid="new-todo-input" autocomplete="off">
+        <button type="submit" data-testid="add-button">추가</button>
+      </form>
+
+      <p data-testid="message" role="status"></p>
+      <button type="button" data-testid="reset-button" hidden>저장된 데이터 초기화</button>
+
+      <p data-testid="empty-message" hidden>할 일이 없습니다. 새 할 일을 추가해 보세요.</p>
+      <ul data-testid="todo-list"></ul>
+    </main>
+
+    <script src="src/todo-core.js"></script>
+    <script src="src/todo-app.js"></script>
+    <script>
+      TodoApp.mount(document, window.localStorage);
+    </script>
+  </body>
+</html>

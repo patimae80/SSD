@@ -1,0 +1,15 @@
+{
+  "name": "sdd-todo",
+  "version": "0.1.0",
+  "description": "서버 없이 브라우저에서 동작하는 Todo 관리 앱 (SDD 실습)",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "jsdom": "^31.0.1"
+  }
+}

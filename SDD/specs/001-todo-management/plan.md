@@ -107,6 +107,8 @@ tests/
     └── us3-delete.test.js         # User Story 3 인수 시나리오 (FR-012 포함)
 
 package.json             # scripts: test, lint / devDependencies: jsdom, eslint, @eslint/js
+package-lock.json
+.gitignore               # node_modules/ 등
 eslint.config.js
 ```
 

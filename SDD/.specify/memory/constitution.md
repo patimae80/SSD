@@ -1,50 +1,102 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# SDD Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. 명세 우선 (Spec-First)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- 모든 기능은 구현 전에 `spec.md` → `plan.md` → `tasks.md` 순서의 산출물을 갖춰야 한다(MUST).
+- 명세는 사용자 가치와 요구사항(무엇을, 왜)을 기술하며, 구현 방법(어떻게)을 포함해서는
+  안 된다(MUST NOT). 구현 결정은 계획 단계에 둔다.
+- 명세에 `[NEEDS CLARIFICATION]` 표시가 남아 있는 상태로 계획 단계에 진입해서는
+  안 된다(MUST NOT).
+- 명세에 없는 동작을 구현해야 할 경우, 코드보다 명세를 먼저 수정해야 한다(MUST).
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**근거**: 이 프로젝트의 목적은 Spec-Driven Development 실습이다. 명세를 건너뛴 구현은
+실습 목적 자체를 무효화하며, 요구사항과 구현의 불일치를 뒤늦게 발견하게 만든다.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. 테스트 우선 (Test-First)
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- 각 사용자 스토리의 인수 시나리오는 구현 전에 테스트로 작성되어야 한다(MUST).
+- 테스트는 구현 전에 실패하는 것이 확인되어야 한다(MUST). Red → Green → Refactor 순서를
+  따른다.
+- 각 사용자 스토리는 다른 스토리와 독립적으로 테스트 가능해야 한다(MUST).
+- 테스트를 통과시키기 위해 테스트를 삭제하거나 약화시켜서는 안 된다(MUST NOT). 요구사항이
+  바뀐 경우에만 명세 변경과 함께 테스트를 수정한다.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**근거**: 실패를 먼저 확인한 테스트만이 명세의 인수 기준이 실제로 검증되고 있음을
+보장한다.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. 단순성 (YAGNI)
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- 현재 명세의 요구사항을 충족하는 가장 단순한 설계를 선택해야 한다(MUST).
+- 명세에 없는 기능, 추상화 계층, 설정 옵션을 미래 대비 목적으로 추가해서는
+  안 된다(MUST NOT).
+- 새로운 외부 의존성, 프로젝트, 아키텍처 패턴을 도입할 때는 `plan.md`의 Complexity
+  Tracking에 필요성과 기각한 더 단순한 대안을 기록해야 한다(MUST).
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**근거**: 실습 프로젝트에서 과도한 설계는 학습 대상인 SDD 흐름을 가리고, 유지 비용만
+늘린다.
+
+### IV. 품질 게이트
+
+- 기본 브랜치에 병합되는 모든 변경은 전체 테스트, 린트, (해당 스택에 존재한다면) 타입
+  검사를 통과해야 한다(MUST).
+- 실패하는 검사를 비활성화하거나 건너뛰는 방식으로 게이트를 통과시켜서는
+  안 된다(MUST NOT).
+- 오류는 조용히 무시되어서는 안 되며(MUST NOT), 원인을 식별할 수 있는 메시지와 함께
+  보고되어야 한다(MUST).
+- 구현 전에 `/speckit-analyze`로 명세·계획·작업 간 일관성을 점검하는 것을
+  권장한다(SHOULD).
+
+**근거**: 자동화된 게이트는 원칙 준수를 개인의 주의력이 아닌 검증 가능한 절차에
+의존하게 한다.
+
+### V. 추적성과 문서 동기화
+
+- `tasks.md`의 모든 작업은 명세의 요구사항 또는 사용자 스토리로 추적 가능해야
+  한다(MUST).
+- 구현 중 명세·계획과 다르게 결정한 사항은 같은 변경 안에서 해당 문서에 반영해야
+  한다(MUST).
+- 커밋 메시지는 변경의 목적을 서술해야 하며(MUST), 관련 기능 브랜치 또는 명세를
+  식별할 수 있어야 한다(SHOULD).
+
+**근거**: 명세와 코드가 어긋나는 순간 명세는 신뢰할 수 없는 문서가 되고, SDD의 전제가
+무너진다.
+
+## 추가 제약 사항
+
+- **기술 스택**: 현재 미정이다. 각 기능의 `/speckit-plan` 단계에서 결정하고 `plan.md`에
+  근거를 기록해야 한다(MUST). 스택을 프로젝트 표준으로 고정하려면 본 헌법을 개정한다.
+- **문서 언어**: 명세, 계획, 작업 목록 등 산출물과 커밋 메시지는 한국어로 작성한다(MUST).
+  규범 키워드(MUST, MUST NOT, SHOULD)와 코드 식별자는 영문을 유지한다.
+- **비밀 정보**: 자격 증명, API 키, 개인정보를 저장소에 커밋해서는 안 된다(MUST NOT).
+
+## 개발 워크플로
+
+1. `/speckit-specify` — 기능 명세 작성. 모호한 부분은 `/speckit-clarify`로 해소한다.
+2. `/speckit-plan` — 구현 계획 수립. Constitution Check에서 본 헌법의 원칙 준수 여부를
+   확인해야 한다(MUST).
+3. `/speckit-tasks` — 사용자 스토리 단위로 작업을 분해한다.
+4. `/speckit-analyze` — 산출물 간 일관성을 점검한다(SHOULD).
+5. `/speckit-implement` — 테스트 우선으로 구현한다.
+
+- 기능 작업은 기능별 브랜치에서 수행해야 하며(MUST), 기본 브랜치에 직접 커밋하는 것은
+  헌법·설정 등 기능 외 변경으로 제한한다.
+- 병합 전에 원칙 IV의 품질 게이트를 모두 통과해야 한다(MUST).
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- 본 헌법은 프로젝트의 다른 모든 관행과 지침보다 우선한다. 충돌 시 헌법을 따르거나
+  헌법을 먼저 개정해야 한다(MUST).
+- **개정 절차**: 개정은 `/speckit-constitution`을 통해 수행하며, 변경 내용과 사유를
+  커밋 메시지에 기록해야 한다(MUST). 원칙을 삭제하거나 재정의하는 개정은 진행 중인
+  기능의 명세·계획에 미치는 영향과 이행 방안을 함께 기술해야 한다(MUST).
+- **버전 정책**: 시맨틱 버저닝을 따른다.
+  - MAJOR: 원칙의 삭제 또는 하위 호환되지 않는 재정의
+  - MINOR: 원칙·섹션의 추가 또는 지침의 실질적 확장
+  - PATCH: 의미 변화가 없는 문구 정리, 오탈자 수정, 명확화
+- **준수 검토**: 모든 계획은 Constitution Check를 통과해야 하며(MUST), 원칙 위반은
+  `plan.md`의 Complexity Tracking에 정당한 사유가 기록된 경우에만 허용된다. 병합 전
+  리뷰에서 원칙 준수 여부를 확인해야 한다(MUST).
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09
